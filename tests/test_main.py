@@ -188,3 +188,182 @@ def test_cli_success(input_file, tmp_path):
     assert result.returncode == 0
     assert "[SUCCESS]" in result.stdout
     assert (output_dir / "results.json").is_file()
+
+
+def test_pipeline_generates_anomaly_report(
+    input_file,
+    tmp_path,
+):
+
+    output_dir = tmp_path / "reports"
+
+    run_pipeline(input_file, output_dir)
+
+    assert (
+        output_dir / "anomaly_report.csv"
+    ).is_file()
+
+
+def test_pipeline_insufficient_ml_data(
+    input_file,
+    tmp_path,
+):
+
+    results = run_pipeline(
+        input_file,
+        tmp_path / "reports",
+    )
+
+    summary = results["anomaly_detection"]
+
+    assert summary["status"] == "skipped"
+
+    assert summary["available_records"] == 2
+
+    assert summary["analyzed_records"] == 0
+
+    assert summary["hybrid_anomaly_rate"] is None
+
+    assert results["metrics"]["valid_records"] == 2
+
+
+
+def test_pipeline_prevents_input_overwrite(
+    input_file,
+    tmp_path,
+):
+
+    protected_file = tmp_path / "clean_data.csv"
+
+    protected_file.write_bytes(
+        input_file.read_bytes()
+    )
+
+    original_content = protected_file.read_bytes()
+
+    with pytest.raises(
+        ValueError,
+        match="overwrite",
+    ):
+
+        run_pipeline(
+            protected_file,
+            tmp_path,
+        )
+
+    assert (
+        protected_file.read_bytes()
+        == original_content
+    )
+
+def test_pipeline_complete_hybrid_detection(tmp_path):
+
+    records = []
+
+    for index in range(100):
+
+        record = {
+            "Timestamp": (
+                pd.Timestamp("2026-11-02 06:00:00")
+                + pd.Timedelta(minutes=index * 3)
+            ),
+            "Machine ID": "MC-001",
+            "Product ID": "PRD-001",
+            "Cycle Time": 55.0 + index % 10,
+            "Production Status": "Completed",
+            "Defect Count": 0,
+            "Temperature": 40.0 + index % 10,
+        }
+
+        records.append(record)
+
+    df = pd.DataFrame(records)
+
+    df.loc[98, "Temperature"] = 145.0
+    df.loc[99, "Temperature"] = 150.0
+
+    input_path = tmp_path / "manufacturing.csv"
+
+    df.to_csv(input_path, index=False)
+
+    output_dir = tmp_path / "reports"
+
+    results = run_pipeline(
+        input_path,
+        output_dir,
+    )
+
+    summary = results["anomaly_detection"]
+
+    report = pd.read_csv(
+        output_dir / "anomaly_report.csv"
+    )
+
+    assert summary["status"] == "completed"
+
+    assert summary["analyzed_records"] == 100
+
+    assert summary["temperature_outliers"] == 2
+
+    assert summary["hybrid_anomalies"] == len(report)
+
+    assert {98, 99}.issubset(
+        set(report["Record Index"])
+    )
+
+    assert report["Record Index"].is_unique
+
+
+def test_pipeline_json_input(
+    input_file,
+    tmp_path,
+):
+
+    df = pd.read_csv(input_file)
+
+    json_path = tmp_path / "manufacturing.json"
+
+    df.to_json(
+        json_path,
+        orient="records",
+    )
+
+    results = run_pipeline(
+        json_path,
+        tmp_path / "reports",
+    )
+
+    metrics = results["metrics"]
+
+    assert metrics["total_records"] == 3
+
+    assert metrics["valid_records"] == 2
+
+    assert metrics["invalid_records"] == 1
+
+    assert metrics["average_cycle_time"] == 55.0
+
+    assert metrics["total_defects"] == 1
+
+
+def test_pipeline_empty_anomaly_report(
+    input_file,
+    tmp_path,
+):
+    """Verify the structure of an empty anomaly report."""
+
+    output_dir = tmp_path / "reports"
+
+    run_pipeline(input_file, output_dir)
+
+    report = pd.read_csv(
+        output_dir / "anomaly_report.csv"
+    )
+
+    assert report.empty
+
+    assert "Record Index" in report.columns
+
+    assert "Detection Method" in report.columns
+
+    assert "Hybrid Anomaly" in report.columns
