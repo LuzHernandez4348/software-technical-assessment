@@ -29,3 +29,7 @@ Thumbs.db
 
 # Original dataset - keep local until sharing is confirmed
 data/*.csv
+
+# Generated output files
+output/*.csv
+output/*.json
