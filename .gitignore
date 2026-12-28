@@ -36,3 +36,6 @@ output/*.json
 
 # Private dashboard data
 docs/data/local/
+
+# Generated test evidence
+output/*.txt
