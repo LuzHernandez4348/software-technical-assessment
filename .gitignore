@@ -33,3 +33,6 @@ data/*.csv
 # Generated output files
 output/*.csv
 output/*.json
+
+# Private dashboard data
+docs/data/local/

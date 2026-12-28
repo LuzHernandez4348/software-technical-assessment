@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        MIADS | Manufacturing Intelligence
+    </title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script
+        src="https://cdn.plot.ly/plotly-2.35.2.min.js"
+        defer>
+    </script>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"
+        defer>
+    </script>
+
+    <script src="dashboard.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <h1>MIADS</h1>
+
+        <p>
+            Manufacturing Intelligence
+            &amp; Anomaly Detection System
+        </p>
+
+    </header>
+
+    <nav class="main-nav">
+
+        <a href="#overview">Overview</a>
+
+        <a href="#production">Production</a>
+
+        <a href="#data-quality-section">Data Quality</a>
+
+        <a href="#ai-insights">AI Insights</a>
+
+        <a href="#anomaly-investigation">
+            Investigation
+        </a>
+
+    </nav>
+
+    <main class="dashboard">
+
+        <section id="overview" class="overview">
+
+            <h2>Manufacturing Overview</h2>
+
+            <p id="system-status">
+                Loading manufacturing data...
+            </p>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+
+                    <h3>Total Records</h3>
+
+                    <p id="total-records">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Data Quality</h3>
+
+                    <p id="data-quality">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Average Cycle Time</h3>
+
+                    <p id="average-cycle-time">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Total Defects</h3>
+
+                    <p id="total-defects">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Operational Records</h3>
+
+                    <p id="operational-records">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Hybrid Anomalies</h3>
+
+                    <p id="hybrid-anomalies">--</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="production" class="dashboard-section">
+
+            <h2>Production Analytics</h2>
+
+            <p class="section-description">
+                Manufacturing performance across production machines.
+            </p>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Production by Machine</h3>
+
+                    <div id="production-chart"></div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Production Status</h3>
+
+                    <div id="status-chart"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="data-quality-section" class="dashboard-section">
+
+            <h2>Data Quality</h2>
+
+            <p class="section-description">
+                Data validation issues identified during processing.
+            </p>
+
+            <article class="chart-card">
+
+                <h3>Validation Issues by Rule</h3>
+
+                <div id="validation-chart"></div>
+
+            </article>
+
+        </section>
+
+        <section id="ai-insights" class="dashboard-section">
+
+            <h2>AI Insights</h2>
+
+            <p class="section-description">
+                Hybrid anomaly detection using Isolation Forest
+                and statistical temperature analysis.
+            </p>
+
+            <p id="ai-status"></p>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+
+                    <h3>Isolation Forest Anomalies</h3>
+
+                    <p id="ml-anomalies">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Temperature Outliers</h3>
+
+                    <p id="temperature-outliers">--</p>
+
+                </article>
+
+                <article class="kpi-card">
+
+                    <h3>Hybrid Anomaly Rate</h3>
+
+                    <p id="anomaly-rate">--</p>
+
+                </article>
+
+            </div>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Anomalies by Machine</h3>
+
+                    <div id="anomaly-machine-chart"></div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Detection Method Distribution</h3>
+
+                    <div id="detection-method-chart"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        
+        <section id="anomaly-investigation"
+                class="dashboard-section">
+
+            <h2>Anomaly Investigation</h2>
+
+            <p class="section-description">
+                Explore individual records flagged by the
+                hybrid anomaly detection system.
+            </p>
+
+            <article class="chart-card">
+
+                <div class="filter-grid">
+
+                    <div class="filter-group">
+
+                        <label for="machine-filter">
+                            Machine
+                        </label>
+
+                        <select id="machine-filter">
+
+                            <option value="all">
+                                All machines
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-group">
+
+                        <label for="method-filter">
+                            Detection Method
+                        </label>
+
+                        <select id="method-filter">
+
+                            <option value="all">
+                                All methods
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button id="reset-filters"
+                            type="button">
+
+                        Reset Filters
+
+                    </button>
+
+                </div>
+
+                <p id="anomaly-table-status"
+                aria-live="polite">
+
+                    Loading anomaly report...
+
+                </p>
+
+                <div class="table-container">
+
+                    <table class="anomaly-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>Record Index</th>
+                                <th>Timestamp</th>
+                                <th>Machine</th>
+                                <th>Product</th>
+                                <th>Cycle Time</th>
+                                <th>Status</th>
+                                <th>Defects</th>
+                                <th>Temperature</th>
+                                <th>ML Score</th>
+                                <th>Detection Method</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="anomaly-table-body">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="table-note">
+
+                    Anomalies represent unusual observations,
+                    not confirmed equipment failures.
+                    ML scores are not failure probabilities.
+
+                </p>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            MIADS | Technical Assessment | 2026
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
