@@ -396,6 +396,335 @@ function initializeAnomalyFilters() {
 
 }
 
+async function loadCSV(filePath) {
+
+    const response = await fetch(filePath);
+
+    if (!response.ok) {
+
+        throw new Error(
+            `HTTP error: ${response.status}`
+        );
+
+    }
+
+    const csvText = await response.text();
+
+    const parsedData = Papa.parse(csvText, {
+
+        header: true,
+
+        dynamicTyping: true,
+
+        skipEmptyLines: "greedy"
+
+    });
+
+    if (parsedData.errors.length > 0) {
+
+        throw new Error(
+            `Invalid CSV file: ${filePath}`
+        );
+
+    }
+
+    return parsedData.data;
+
+}
+
+
+function renderContaminationChart(records) {
+
+    const contamination = [];
+    const anomalies = [];
+
+    for (const record of records) {
+
+        contamination.push(
+            record["Contamination (%)"]
+        );
+
+        anomalies.push(
+            record["Anomalies"]
+        );
+
+    }
+
+    const trace = {
+
+        x: contamination,
+
+        y: anomalies,
+
+        type: "scatter",
+
+        mode: "lines+markers",
+
+        line: {
+            color: "#4278b9",
+            width: 3
+        },
+
+        marker: {
+            size: 9
+        }
+
+    };
+
+    const layout = createChartLayout(
+        "Contamination (%)",
+        "Detected Anomalies"
+    );
+
+    Plotly.newPlot(
+        "contamination-chart",
+        [trace],
+        layout,
+        CHART_CONFIG
+    );
+
+}
+
+
+
+function renderAblationChart(records) {
+
+    const models = [];
+    const detected = [];
+
+    for (const record of records) {
+
+        models.push(record["Model"]);
+
+        detected.push(
+            record["High Temperature Detected"]
+        );
+
+    }
+
+    const trace = {
+
+        x: models,
+
+        y: detected,
+
+        type: "bar",
+
+        marker: {
+            color: "#4278b9"
+        },
+
+        text: detected,
+
+        textposition: "auto"
+
+    };
+
+    const layout = createChartLayout(
+        "",
+        "Temperature Cases Detected"
+    );
+
+    layout.yaxis.dtick = 1;
+
+    layout.xaxis.tickangle = -20;
+
+    layout.margin.b = 100;
+
+    Plotly.newPlot(
+        "ablation-chart",
+        [trace],
+        layout,
+        CHART_CONFIG
+    );
+
+}
+
+
+
+function renderIQRChart(records) {
+
+    const multipliers = [];
+    const mlAnomalies = [];
+    const iqrAnomalies = [];
+    const hybridAnomalies = [];
+
+    for (const record of records) {
+
+        multipliers.push(
+            record["Multiplier"] + " × IQR"
+        );
+
+        mlAnomalies.push(
+            record["ML Anomalies"]
+        );
+
+        iqrAnomalies.push(
+            record["IQR Anomalies"]
+        );
+
+        hybridAnomalies.push(
+            record["Hybrid Anomalies"]
+        );
+
+    }
+
+    const traces = [
+
+        {
+            x: multipliers,
+            y: mlAnomalies,
+            type: "bar",
+            name: "Isolation Forest",
+            marker: {color: "#4278b9"}
+        },
+
+        {
+            x: multipliers,
+            y: iqrAnomalies,
+            type: "bar",
+            name: "Temperature IQR",
+            marker: {color: "#d99b36"}
+        },
+
+        {
+            x: multipliers,
+            y: hybridAnomalies,
+            type: "bar",
+            name: "Hybrid Detection",
+            marker: {color: "#299b76"}
+        }
+
+    ];
+
+    const layout = createChartLayout(
+        "IQR Multiplier",
+        "Detected Anomalies"
+    );
+
+    layout.barmode = "group";
+
+    layout.legend = {
+        orientation: "h",
+        y: 1.15
+    };
+
+    layout.margin.t = 60;
+
+    Plotly.newPlot(
+        "iqr-chart",
+        traces,
+        layout,
+        CHART_CONFIG
+    );
+
+}
+
+
+function renderTestingChart() {
+
+    const trace = {
+
+        x: [
+            23,
+            15,
+            23,
+            14
+        ],
+
+        y: [
+            "Data Processing",
+            "Manufacturing Analytics",
+            "Hybrid Anomaly Detection",
+            "System Integration"
+        ],
+
+        type: "bar",
+
+        orientation: "h",
+
+        marker: {
+            color: "#299b76"
+        },
+
+        text: [
+            "23/23",
+            "15/15",
+            "23/23",
+            "14/14"
+        ],
+
+        textposition: "auto"
+
+    };
+
+    const layout = createChartLayout(
+        "Passed Tests"
+    );
+
+    layout.margin.l = 190;
+
+    layout.yaxis.autorange = "reversed";
+
+    Plotly.newPlot(
+        "testing-chart",
+        [trace],
+        layout,
+        CHART_CONFIG
+    );
+
+}
+
+
+async function loadMethodology() {
+
+    try {
+
+        const contaminationRecords = await loadCSV(
+            "data/local/contamination_experiments.csv"
+        );
+
+        const ablationRecords = await loadCSV(
+            "data/local/feature_ablation_experiments.csv"
+        );
+
+        const iqrRecords = await loadCSV(
+            "data/local/iqr_experiments.csv"
+        );
+
+        renderContaminationChart(
+            contaminationRecords
+        );
+
+        renderAblationChart(
+            ablationRecords
+        );
+
+        renderIQRChart(
+            iqrRecords
+        );
+
+        setText(
+            "experiment-status",
+            "Experimental results loaded successfully."
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        setText(
+            "experiment-status",
+            "Unable to load experimental results."
+        );
+
+    }
+
+    renderTestingChart();
+
+}
+
+
 async function loadDashboard() {
 
     try {
@@ -837,3 +1166,5 @@ initializeAnomalyFilters();
 loadDashboard();
 
 loadAnomalyReport();
+
+loadMethodology();

@@ -58,6 +58,8 @@
             Investigation
         </a>
 
+        <a href="#methodology">Methodology</a>
+
     </nav>
 
     <main class="dashboard">
@@ -336,6 +338,239 @@
             </article>
 
         </section>
+
+
+        <section id="methodology" class="dashboard-section">
+
+            <h2>System Methodology</h2>
+
+            <p class="section-description">
+                Engineering approach, model evaluation
+                and software validation.
+            </p>
+
+            <article class="chart-card">
+
+                <h3>System Architecture</h3>
+
+                <div class="architecture-flow">
+
+                    <div class="architecture-step">
+                        <strong>Data Input</strong>
+                        <p>CSV / JSON manufacturing records</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="architecture-step">
+                        <strong>Data Validation &amp; Cleaning</strong>
+                        <p>Eight data quality rules</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="architecture-step">
+                        <strong>Manufacturing Analytics</strong>
+                        <p>Production and data quality metrics</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="architecture-step">
+                        <strong>Hybrid Anomaly Detection</strong>
+                        <p>Isolation Forest + Temperature IQR</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="architecture-step">
+                        <strong>Structured Output</strong>
+                        <p>JSON and CSV reports</p>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="architecture-step">
+                        <strong>Interactive Dashboard</strong>
+                        <p>HTML, CSS, JavaScript and Plotly.js</p>
+                    </div>
+
+                </div>
+
+            </article>
+
+            <h3 class="methodology-heading">
+                Model Evaluation
+            </h3>
+
+            <p id="experiment-status" aria-live="polite">
+                Loading experimental results...
+            </p>
+
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <h3>Contamination Sensitivity</h3>
+
+                    <div id="contamination-chart"></div>
+
+                </article>
+
+                <article class="chart-card">
+
+                    <h3>Feature Ablation Study</h3>
+
+                    <div id="ablation-chart"></div>
+
+                </article>
+
+            </div>
+
+            <article class="chart-card methodology-card">
+
+                <h3>IQR Sensitivity Analysis</h3>
+
+                <div id="iqr-chart"></div>
+
+            </article>
+
+            <article class="chart-card methodology-card">
+
+                <h3>Hybrid Detection Strategy</h3>
+
+                <div class="chart-grid">
+
+                    <div class="architecture-step">
+
+                        <strong>Isolation Forest</strong>
+
+                        <p>100 estimators</p>
+                        <p>1% contamination</p>
+                        <p>Random state: 42</p>
+                        <p>
+                            Features: Cycle Time,
+                            Defect Count and Temperature
+                        </p>
+
+                    </div>
+
+                    <div class="architecture-step">
+
+                        <strong>Temperature IQR</strong>
+
+                        <p>Multiplier: 3.0</p>
+
+                        <p>Lower bound: Q1 − 3 × IQR</p>
+
+                        <p>Upper bound: Q3 + 3 × IQR</p>
+
+                        <p>Statistical outlier detection</p>
+
+                    </div>
+
+                </div>
+
+                <div class="flow-arrow">↓</div>
+
+                <div class="architecture-step hybrid-result">
+
+                    <strong>Hybrid Anomaly</strong>
+
+                    <p>
+                        Isolation Forest OR Temperature IQR
+                    </p>
+
+                </div>
+
+                <p class="table-note">
+                    Statistical bounds are not equipment
+                    operating specifications. Anomalies
+                    require further engineering investigation.
+                </p>
+
+            </article>
+
+            <article class="chart-card methodology-card">
+
+                <h3>Software Validation</h3>
+
+                <div class="kpi-grid">
+
+                    <div class="architecture-step">
+
+                        <strong class="test-value">75/75</strong>
+
+                        <p>Automated Tests Passed</p>
+
+                    </div>
+
+                    <div class="architecture-step">
+
+                        <strong class="test-value">100%</strong>
+
+                        <p>Test Pass Rate</p>
+
+                    </div>
+
+                    <div class="architecture-step">
+
+                        <strong class="test-value">0</strong>
+
+                        <p>Failed Tests</p>
+
+                    </div>
+
+                </div>
+
+                <div id="testing-chart"></div>
+
+                <p class="table-note">
+                    Recorded backend test results.
+                    Test pass rate does not represent
+                    code coverage or model accuracy.
+                </p>
+
+            </article>
+
+            <article class="chart-card methodology-card">
+
+                <h3>Known Limitations</h3>
+
+                <ul class="limitations-list">
+
+                    <li>
+                        No labeled anomaly dataset is available
+                        for supervised performance evaluation.
+                    </li>
+
+                    <li>
+                        The model was evaluated on the same
+                        dataset used for training.
+                    </li>
+
+                    <li>
+                        Detected anomalies are not confirmed
+                        equipment failures.
+                    </li>
+
+                    <li>
+                        Invalid records are excluded from
+                        manufacturing analytics.
+                    </li>
+
+                    <li>
+                        The dashboard displays previously
+                        processed data rather than live
+                        manufacturing information.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </section>
+
 
     </main>
 

@@ -314,3 +314,71 @@ html {
     line-height: 1.6;
     margin-top: 20px;
 }
+
+
+
+.architecture-flow {
+    max-width: 650px;
+    margin: 24px auto;
+}
+
+.architecture-step {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.architecture-step strong {
+    font-size: 16px;
+}
+
+.architecture-step p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.flow-arrow {
+    text-align: center;
+    font-size: 24px;
+    color: var(--muted);
+    padding: 8px;
+}
+
+.methodology-heading {
+    margin-top: 32px;
+}
+
+.methodology-card {
+    margin-top: 24px;
+}
+
+.hybrid-result {
+    border-left-color: var(--success);
+    background: #f0f9f5;
+}
+
+.test-value {
+    display: block;
+    font-size: 32px !important;
+    color: var(--success);
+}
+
+#experiment-status {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.limitations-list {
+    padding-left: 24px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.limitations-list li {
+    margin-bottom: 10px;
+}
