@@ -92,6 +92,8 @@ Development environment:
 software-technical-assessment/
 |
 |-- data/
+|   |-- sample_data.csv
+|
 |-- src/
 |   |-- __init__.py
 |   |-- main.py
@@ -107,21 +109,36 @@ software-technical-assessment/
 |   |-- test_main.py
 |
 |-- output/
+|   |-- results.json
+|   |-- clean_data.csv
+|   |-- error_report.csv
+|   |-- anomaly_report.csv
 |
 |-- docs/
 |   |-- index.html
 |   |-- styles.css
 |   |-- dashboard.js
 |   |-- architecture.md
+|   |-- data/
+|       |-- local/
+|           |-- results.json
+|           |-- anomaly_report.csv
+|           |-- contamination_experiments.csv
+|           |-- feature_ablation_experiments.csv
+|           |-- iqr_experiments.csv
 |
 |-- requirements.txt
 |-- .gitignore
 |-- README.md
 ```
 
-Local input datasets and generated reports are excluded
-from version control unless explicitly approved for
-public demonstration.
+The repository includes the synthetic assessment dataset
+and the reports required by the interactive dashboard.
+
+The output directory is generated during pipeline execution.
+Generated backend reports, temporary files and the virtual
+environment are excluded from version control.
+
 
 ## 5. Installation
 
@@ -307,14 +324,104 @@ temperature outlier detection method.
 These experiments support the selected design but
 do not establish predictive accuracy or optimality.
 
+
 ## 11. Sample Results
 
-The public demonstration results will be generated
-using an independently created synthetic dataset.
+The application was executed using the synthetic manufacturing
+dataset provided for the technical assessment.
 
-The demonstration dataset is intended to illustrate
-the functionality of the system without publishing
-restricted assessment input data.
+### Manufacturing Metrics
+
+| Metric | Result |
+|---|---:|
+| Total input records | 2,500 |
+| Valid records | 2,484 |
+| Invalid records | 16 |
+| Data error rate | 0.64% |
+| Data quality rate | 99.36% |
+| Average cycle time | 57.90 |
+| Average operational cycle time | 60.66 |
+| Total defects | 383 |
+| Operational records | 2,371 |
+
+### Production Count by Machine
+
+| Machine ID | Valid Records | Operational Records |
+|---|---:|---:|
+| MC-001 | 310 | 289 |
+| MC-002 | 312 | 300 |
+| MC-003 | 311 | 292 |
+| MC-004 | 312 | 292 |
+| MC-005 | 307 | 297 |
+| MC-006 | 311 | 297 |
+| MC-007 | 311 | 304 |
+| MC-008 | 310 | 300 |
+| Total | 2,484 | 2,371 |
+
+### Production Status Distribution
+
+| Status | Records |
+|---|---:|
+| Completed | 2,204 |
+| Rejected | 167 |
+| Downtime | 113 |
+| Total | 2,484 |
+
+### Data Validation Results
+
+| Validation Rule | Errors |
+|---|---:|
+| Invalid timestamp | 2 |
+| Invalid machine identifier | 2 |
+| Invalid product identifier | 0 |
+| Invalid cycle time | 6 |
+| Invalid production status | 0 |
+| Invalid defect count | 2 |
+| Invalid temperature | 3 |
+| Duplicate record | 1 |
+| Total validation errors | 16 |
+
+### Hybrid Anomaly Detection Results
+
+| Metric | Result |
+|---|---:|
+| Analyzed operational records | 2,371 |
+| Records not flagged | 2,346 |
+| Isolation Forest anomalies | 24 |
+| Temperature outliers | 2 |
+| Detected by both methods | 1 |
+| Unique hybrid anomalies | 25 |
+| Hybrid anomaly rate | 1.05% |
+
+### Detection Method Distribution
+
+| Detection Method | Records |
+|---|---:|
+| Isolation Forest only | 23 |
+| Temperature IQR only | 1 |
+| Both methods | 1 |
+| Total unique anomalies | 25 |
+
+### Results Interpretation
+
+The data validation pipeline identified 16 invalid records
+while preserving 2,484 valid manufacturing observations.
+
+The hybrid anomaly detection approach identified 25 unique
+potential anomalies among 2,371 operational records.
+
+Isolation Forest identified 24 unusual observations, while
+the statistical temperature detector identified two extreme
+temperature observations.
+
+One record was identified by both methods. The hybrid
+approach therefore produced 25 unique alerts without
+duplicating observations.
+
+The results demonstrate the functionality of the proposed
+system. Detected anomalies represent observations requiring
+further investigation, not confirmed equipment failures.
+
 
 ## 12. Automated Testing
 
@@ -367,7 +474,26 @@ engineering methodology behind the application.
 The dashboard displays previously processed data
 and does not perform model training in the browser.
 
-Public dashboard URL: Pending deployment.
+
+### Live Dashboard
+
+[Open MIADS Interactive Dashboard](https://luzhernandez4348.github.io/software-technical-assessment/)
+
+### Local Dashboard
+
+Start a local HTTP server from the project root:
+
+```bash
+python -m http.server 8000 --directory docs
+```
+
+Open the following URL in a web browser:
+
+http://localhost:8000/
+
+The dashboard consumes the JSON and CSV reports included
+in the docs/data/local directory.
+
 
 ## 14. Known Limitations
 

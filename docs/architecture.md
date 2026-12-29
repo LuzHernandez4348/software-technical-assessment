@@ -415,18 +415,23 @@ deployment approach.
 
 ```mermaid
 flowchart LR
-    A[Local Python Pipeline] --> B[Approved Demo Reports]
+    A[Local Python Pipeline] --> B[Generated Dashboard Reports]
     B --> C[GitHub Repository]
     C --> D[GitHub Pages]
     D --> E[Web Browser]
 ```
 
+
+The dashboard consumes precomputed reports generated
+from the synthetic assessment dataset.
+
 Python processing and model training occur locally.
 
-Only approved demonstration data and static
-frontend assets are intended for public hosting.
+GitHub Pages serves the static frontend assets and
+the reports required for visualization.
 
 GitHub Pages does not execute the Python backend.
+
 
 ## 15. Engineering Trade-offs
 
