@@ -1,0 +1,91 @@
+{
+    "source_file": "sample_data.csv",
+    "metrics": {
+        "total_records": 2500,
+        "valid_records": 2484,
+        "invalid_records": 16,
+        "error_rate": 0.64,
+        "average_cycle_time": 57.9,
+        "average_operational_cycle_time": 60.66,
+        "total_defects": 383,
+        "production_count_by_machine": {
+            "MC-001": 310,
+            "MC-002": 312,
+            "MC-003": 311,
+            "MC-004": 312,
+            "MC-005": 307,
+            "MC-006": 311,
+            "MC-007": 311,
+            "MC-008": 310
+        },
+        "operational_production_by_machine": {
+            "MC-001": 289,
+            "MC-002": 300,
+            "MC-003": 292,
+            "MC-004": 292,
+            "MC-005": 297,
+            "MC-006": 297,
+            "MC-007": 304,
+            "MC-008": 300
+        },
+        "production_status_distribution": {
+            "Completed": 2204,
+            "Rejected": 167,
+            "Downtime": 113
+        }
+    },
+    "validation_summary": {
+        "invalid_timestamp": 2,
+        "invalid_machine_id": 2,
+        "invalid_product_id": 0,
+        "invalid_cycle_time": 6,
+        "invalid_production_status": 0,
+        "invalid_defect_count": 2,
+        "invalid_temperature": 3,
+        "duplicate_record": 1
+    },
+    "anomaly_detection": {
+        "analyzed_records": 2371,
+        "normal_records": 2346,
+        "ml_anomalies": 24,
+        "temperature_outliers": 2,
+        "detected_by_both": 1,
+        "ml_only": 23,
+        "iqr_only": 1,
+        "hybrid_anomalies": 25,
+        "hybrid_anomaly_rate": 1.05,
+        "anomalies_by_machine": {
+            "MC-001": 5,
+            "MC-002": 2,
+            "MC-003": 5,
+            "MC-004": 1,
+            "MC-005": 2,
+            "MC-006": 3,
+            "MC-007": 4,
+            "MC-008": 3
+        },
+        "temperature_bounds": {
+            "q1": 41.15,
+            "q3": 48.75,
+            "iqr": 7.600000000000001,
+            "multiplier": 3.0,
+            "lower_bound": 18.349999999999994,
+            "upper_bound": 71.55000000000001
+        },
+        "model_configuration": {
+            "algorithm": "Isolation Forest",
+            "features": [
+                "Cycle Time",
+                "Defect Count",
+                "Temperature"
+            ],
+            "n_estimators": 100,
+            "contamination": 0.01,
+            "random_state": 42,
+            "max_samples": "auto"
+        },
+        "status": "completed",
+        "reason": null,
+        "available_records": 2371
+    }
+}

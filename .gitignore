@@ -35,8 +35,14 @@ data/*.csv
 output/*.csv
 output/*.json
 
-# Private dashboard data
-docs/data/local/
+
+# Dashboard data
+docs/data/local/*
+!docs/data/local/results.json
+!docs/data/local/anomaly_report.csv
+!docs/data/local/contamination_experiments.csv
+!docs/data/local/feature_ablation_experiments.csv
+!docs/data/local/iqr_experiments.csv
 
 # Generated test evidence
 output/*.txt
