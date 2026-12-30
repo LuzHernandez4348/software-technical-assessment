@@ -1,63 +1,53 @@
 
-# MIADS
+# Manufacturing Data Intelligence
 
-## Manufacturing Intelligence & Anomaly Detection System
+## Unsupervised Machine Learning for Anomaly Detection
 
-A Python-based manufacturing data intelligence system
-that combines data validation, production analytics,
-unsupervised machine learning and statistical outlier
-detection with an interactive web dashboard.
+A Python-based application that processes manufacturing data,
+calculates production metrics and detects unusual operational
+observations using Local Outlier Factor (LOF).
 
 Developed by María de la Luz Hernández Campos.
 
----
-
 ## 1. Problem Description
 
-Manufacturing environments generate large amounts of
-operational data containing information about production
-performance, product quality and equipment behavior.
+Manufacturing environments generate operational data containing
+information about production performance, product quality and
+equipment behavior.
 
-However, missing values, invalid records, duplicate
-observations and unusual operating conditions can affect
-the reliability of manufacturing analytics.
+Missing values, invalid records and duplicate observations can
+affect the reliability of manufacturing analytics.
 
-MIADS addresses these challenges by providing an
-automated pipeline that:
+This application addresses these challenges by:
 
-- Loads manufacturing records from CSV or JSON files.
-- Identifies missing and invalid data.
-- Cleans and structures manufacturing records.
-- Calculates production and data quality metrics.
-- Detects unusual manufacturing observations.
-- Generates traceable and structured reports.
-- Presents results through an interactive dashboard.
+- Loading manufacturing data from CSV or JSON files.
+- Identifying invalid and missing values.
+- Cleaning and structuring manufacturing records.
+- Calculating manufacturing and data quality metrics.
+- Detecting unusual observations using unsupervised learning.
+- Generating structured reports.
+- Visualizing results through a web dashboard.
 
 ## 2. Solution Architecture
 
-The application follows a modular architecture:
+The application follows a modular architecture that separates
+data processing, analytics, anomaly detection and visualization.
 
 ```mermaid
 flowchart TD
-    A[CSV or JSON Input] --> B[Data Validation]
-    B --> C[Data Cleaning]
-    B --> D[Error Report]
-    C --> E[Manufacturing Analytics]
-    C --> F[Hybrid Anomaly Detection]
-    F --> G[Isolation Forest]
-    F --> H[Temperature IQR]
-    G --> I[Hybrid Anomaly Report]
-    H --> I
-    E --> J[Structured Results]
-    I --> J
-    J --> K[Interactive Dashboard]
+    A[CSV or JSON Input] --> B[Data Validation and Cleaning]
+    B --> C[Manufacturing Analytics]
+    B --> D[Anomaly Detection - LOF]
+    C --> E[Structured Reports]
+    D --> E
+    E --> F[Web Dashboard]
 ```
 
-The backend is responsible for data processing,
-analytics and anomaly detection.
+Python performs data processing, metric calculations and
+anomaly detection.
 
-The frontend consumes previously generated JSON and
-CSV reports to visualize manufacturing information.
+The frontend reads the generated reports and presents
+the results without executing the Python backend.
 
 For additional technical details, see
 [Architecture Documentation](docs/architecture.md).
@@ -66,15 +56,15 @@ For additional technical details, see
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend development |
+| Python | Application development |
 | Pandas | Data processing and analytics |
-| NumPy | Numerical operations |
-| Scikit-learn | Isolation Forest implementation |
+| NumPy | Numerical operations and validation |
+| Scikit-learn | Feature scaling and anomaly detection |
 | Pytest | Automated software testing |
-| HTML5 | Dashboard structure |
-| CSS3 | Dashboard styling |
-| JavaScript | Frontend logic and interactivity |
-| Plotly.js | Interactive data visualization |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Data loading and visualization |
+| Plotly.js | Interactive charts |
 | Papa Parse | CSV parsing |
 | Git | Version control |
 | GitHub Pages | Static dashboard hosting |
@@ -110,8 +100,6 @@ software-technical-assessment/
 |
 |-- output/
 |   |-- results.json
-|   |-- clean_data.csv
-|   |-- error_report.csv
 |   |-- anomaly_report.csv
 |
 |-- docs/
@@ -123,26 +111,25 @@ software-technical-assessment/
 |       |-- local/
 |           |-- results.json
 |           |-- anomaly_report.csv
-|           |-- contamination_experiments.csv
-|           |-- feature_ablation_experiments.csv
-|           |-- iqr_experiments.csv
 |
 |-- requirements.txt
 |-- .gitignore
 |-- README.md
 ```
 
-The repository includes the synthetic assessment dataset
-and the reports required by the interactive dashboard.
+The output directory is generated during application execution.
 
-The output directory is generated during pipeline execution.
-Generated backend reports, temporary files and the virtual
-environment are excluded from version control.
-
+The docs/data/local directory contains the reports consumed
+by the dashboard.
 
 ## 5. Installation
 
-Clone the repository and navigate to the project directory.
+Clone the repository:
+
+```bash
+git clone https://github.com/LuzHernandez4348/software-technical-assessment.git
+cd software-technical-assessment
+```
 
 Create a virtual environment:
 
@@ -170,16 +157,16 @@ python -m pip install -r requirements.txt
 
 ## 6. Execution Instructions
 
-Place a compatible manufacturing dataset inside the
-data directory or provide its path through the CLI.
+Place a compatible manufacturing dataset in the data directory
+or provide its path through the command-line interface.
 
 Run the application:
 
 ```bash
-python -m src.main --input data/sample_data.csv
+python -m src.main
 ```
 
-Specify a custom output directory:
+Specify an input file and output directory:
 
 ```bash
 python -m src.main --input data/sample_data.csv --output output
@@ -206,128 +193,155 @@ python -m src.main --help
 | Product ID | Non-empty product identifier |
 | Cycle Time | Finite, non-negative numeric value |
 | Production Status | Completed, Rejected or Downtime |
-| Defect Count | Non-negative integer |
+| Defect Count | Finite, non-negative integer |
 | Temperature | Finite numeric value |
 
-The application does not assume measurement units
-that are not explicitly defined by the input source.
+Exact duplicate records are also identified during validation.
 
-## 7. Generated Reports
+The application does not assume measurement units or equipment
+operating limits that were not specified in the input data.
 
-| File | Description |
-|---|---|
-| results.json | Manufacturing metrics and detection summary |
-| clean_data.csv | Valid and normalized records |
-| error_report.csv | Invalid records and validation reasons |
-| anomaly_report.csv | Records flagged by hybrid detection |
+## 7. Data Validation and Cleaning
 
-The original input dataset is preserved.
+Each record is evaluated using eight validation rules.
+
+A record is considered invalid when at least one rule fails.
+
+The application uses complete-case analysis, excluding invalid
+records from manufacturing analytics and anomaly detection.
+
+Valid records are converted to appropriate data types.
+Missing values are not imputed.
+
+The first occurrence of an exact duplicate is retained,
+subject to the remaining validation rules.
+
+Unusual but valid numerical observations are preserved
+for anomaly detection.
+
+The original input dataset remains unchanged.
 
 ## 8. Manufacturing Analytics
 
-The application calculates the following metrics:
-
-- Total input records.
-- Average cycle time.
-- Total defect count.
-- Production record count by machine.
-- Percentage of records containing errors.
+| Metric | Calculation |
+|---|---|
+| Total Records | Number of original input records |
+| Average Cycle Time | Mean cycle time across valid records |
+| Total Defects | Sum of defect counts across valid records |
+| Production Count by Machine | Number of valid records per machine |
+| Error Rate | Invalid records divided by total input records, multiplied by 100 |
 
 Additional metrics include:
 
 - Valid and invalid record counts.
 - Average operational cycle time.
-- Operational production by machine.
+- Operational record count by machine.
 - Production status distribution.
-- Data validation summary.
+- Validation failure counts by rule.
 
 Average cycle time includes all valid records.
-Operational cycle time excludes downtime records.
 
-The data error rate is calculated using the number
-of distinct records containing at least one validation
-error divided by the total number of input records.
+Operational cycle time excludes Downtime records but
+includes both Completed and Rejected records.
 
-## 9. Hybrid Anomaly Detection
+Production counts represent manufacturing records,
+not necessarily physical units produced.
 
-MIADS combines two complementary detection methods.
+The error rate counts each invalid record only once,
+even when multiple validation rules fail.
 
-### Isolation Forest
+## 9. Anomaly Detection
 
-An unsupervised machine learning algorithm that
-identifies unusual observations based on:
+### Local Outlier Factor
 
-- Cycle Time
-- Defect Count
-- Temperature
+Local Outlier Factor is an unsupervised machine learning
+algorithm that identifies unusual observations by comparing
+their local density with the density of neighboring observations.
 
-Model configuration:
+Unsupervised learning was selected because labeled anomalies
+and confirmed equipment failures were not available.
+
+### Feature Selection
+
+| Feature | Engineering relevance |
+|---|---|
+| Cycle Time | Production performance |
+| Defect Count | Product quality |
+| Temperature | Operating conditions |
+
+Only valid operational records are analyzed.
+
+Downtime records are excluded to avoid mixing operational
+and non-operational observations.
+
+### Feature Scaling
+
+StandardScaler is applied before anomaly detection to
+standardize the numerical features.
+
+This prevents differences in numerical scales from
+dominating distance calculations solely because of their units
+or magnitudes.
+
+### Model Configuration
 
 | Parameter | Value |
 |---|---|
-| Algorithm | Isolation Forest |
-| Number of estimators | 100 |
+| Algorithm | Local Outlier Factor |
+| Learning type | Unsupervised |
+| Feature scaling | StandardScaler |
+| Number of neighbors | 20 |
 | Contamination | 0.01 |
-| Random state | 42 |
-| Maximum samples | auto |
+| Minimum operational records | 21 |
 
-### Temperature IQR
+The contamination parameter controls the anomaly decision
+threshold. It does not represent a confirmed failure rate.
 
-A statistical method that identifies extreme temperature
-observations using the interquartile range.
+The minimum record requirement allows the configured number
+of neighbors to be used.
 
-```text
-IQR = Q3 - Q1
+### Model Selection
 
-Lower bound = Q1 - 3 * IQR
+Isolation Forest and Local Outlier Factor were compared
+during exploratory development using the same three features
+and operational records.
 
-Upper bound = Q3 + 3 * IQR
-```
+At 1% contamination, both algorithms identified 24 anomalies,
+but they flagged different observations.
 
-### Hybrid Decision
+LOF identified both extreme temperature observations and
+was selected for its local density-based approach.
 
-A record is flagged when either detection method
-identifies it as unusual.
+This comparison supports the selected implementation but
+does not establish that LOF is more accurate.
 
-```text
-Hybrid Anomaly = ML Anomaly OR Temperature Outlier
-```
+### Anomaly Interpretation
 
-The hybrid report identifies the detection method
-responsible for each alert without duplicating records.
+The model returns:
 
-Downtime records are excluded from anomaly detection.
+- Prediction of 1 for observations not flagged.
+- Prediction of -1 for flagged observations.
+- An anomaly score based on negative_outlier_factor_.
 
-Anomaly detection is skipped when insufficient
-operational records are available.
+More negative scores indicate stronger outlier behavior
+according to the fitted model.
 
-## 10. Model Evaluation
+Detected anomalies require further engineering investigation
+and are not confirmed equipment failures.
 
-Three experimental analyses were performed:
+## 10. Generated Reports
 
-| Experiment | Configurations |
-|---|---:|
-| Contamination sensitivity | 5 |
-| Feature ablation study | 4 |
-| IQR sensitivity | 2 |
-| Total | 11 |
+| File | Description |
+|---|---|
+| results.json | Manufacturing metrics, validation summary and anomaly detection results |
+| anomaly_report.csv | Flagged observations, original record indices, predictions and anomaly scores |
 
-The experiments investigated how contamination,
-feature selection and statistical thresholds affect
-the number and characteristics of detected anomalies.
-
-The hybrid approach was selected to retain
-quality-related information while complementing
-multivariate anomaly detection with a dedicated
-temperature outlier detection method.
-
-These experiments support the selected design but
-do not establish predictive accuracy or optimality.
-
+The anomaly report is sorted from the most negative
+to the least negative LOF score.
 
 ## 11. Sample Results
 
-The application was executed using the synthetic manufacturing
+The following results were obtained from the manufacturing
 dataset provided for the technical assessment.
 
 ### Manufacturing Metrics
@@ -337,12 +351,11 @@ dataset provided for the technical assessment.
 | Total input records | 2,500 |
 | Valid records | 2,484 |
 | Invalid records | 16 |
-| Data error rate | 0.64% |
-| Data quality rate | 99.36% |
+| Error rate | 0.64% |
 | Average cycle time | 57.90 |
 | Average operational cycle time | 60.66 |
 | Total defects | 383 |
-| Operational records | 2,371 |
+| Machines | 8 |
 
 ### Production Count by Machine
 
@@ -369,59 +382,47 @@ dataset provided for the technical assessment.
 
 ### Data Validation Results
 
-| Validation Rule | Errors |
+| Validation Rule | Affected Records |
 |---|---:|
 | Invalid timestamp | 2 |
-| Invalid machine identifier | 2 |
-| Invalid product identifier | 0 |
+| Invalid machine ID | 2 |
+| Invalid product ID | 0 |
 | Invalid cycle time | 6 |
 | Invalid production status | 0 |
 | Invalid defect count | 2 |
 | Invalid temperature | 3 |
 | Duplicate record | 1 |
-| Total validation errors | 16 |
 
-### Hybrid Anomaly Detection Results
+### Anomaly Detection Results
 
 | Metric | Result |
 |---|---:|
 | Analyzed operational records | 2,371 |
-| Records not flagged | 2,346 |
-| Isolation Forest anomalies | 24 |
-| Temperature outliers | 2 |
-| Detected by both methods | 1 |
-| Unique hybrid anomalies | 25 |
-| Hybrid anomaly rate | 1.05% |
+| Records not flagged | 2,347 |
+| Detected anomalies | 24 |
+| Anomaly rate | 1.01% |
 
-### Detection Method Distribution
+### Anomalies by Machine
 
-| Detection Method | Records |
+| Machine ID | Detected Anomalies |
 |---|---:|
-| Isolation Forest only | 23 |
-| Temperature IQR only | 1 |
-| Both methods | 1 |
-| Total unique anomalies | 25 |
+| MC-001 | 2 |
+| MC-002 | 2 |
+| MC-003 | 2 |
+| MC-004 | 4 |
+| MC-005 | 0 |
+| MC-006 | 2 |
+| MC-007 | 2 |
+| MC-008 | 10 |
+| Total | 24 |
 
-### Results Interpretation
+MC-008 contains the largest number of flagged observations.
 
-The data validation pipeline identified 16 invalid records
-while preserving 2,484 valid manufacturing observations.
+The two records with a temperature value of 145 received
+the most negative LOF scores.
 
-The hybrid anomaly detection approach identified 25 unique
-potential anomalies among 2,371 operational records.
-
-Isolation Forest identified 24 unusual observations, while
-the statistical temperature detector identified two extreme
-temperature observations.
-
-One record was identified by both methods. The hybrid
-approach therefore produced 25 unique alerts without
-duplicating observations.
-
-The results demonstrate the functionality of the proposed
-system. Detected anomalies represent observations requiring
-further investigation, not confirmed equipment failures.
-
+These results identify observations for further investigation,
+rather than confirmed machine or product failures.
 
 ## 12. Automated Testing
 
@@ -439,45 +440,47 @@ Recorded test results:
 |---|---:|---:|
 | Data Processing | 23 | 0 |
 | Manufacturing Analytics | 15 | 0 |
-| Hybrid Anomaly Detection | 23 | 0 |
-| System Integration and CLI | 14 | 0 |
-| Total | 75 | 0 |
+| Anomaly Detection | 11 | 0 |
+| System Integration and CLI | 11 | 0 |
+| Total | 60 | 0 |
 
 Recorded test pass rate: 100%.
 
-The tests cover data validation, missing values,
-invalid records, duplicate detection, metric
-calculations, anomaly detection, reproducibility,
-report generation, CLI behavior and input preservation.
+The automated tests use controlled synthetic records
+to verify expected software behavior independently
+of the assessment dataset.
 
-The dashboard was additionally evaluated through
-10 manual frontend acceptance checks.
+The tests cover:
 
-The test pass rate does not represent code coverage
-or machine learning accuracy.
+- Data validation and cleaning.
+- Manufacturing metric calculations.
+- Anomaly predictions and scores.
+- Insufficient operational data.
+- Report generation.
+- Command-line execution.
+- Input data preservation.
 
-## 13. Interactive Dashboard
+The dashboard was additionally evaluated through manual
+frontend validation.
 
-The dashboard provides six main sections:
+The test pass rate does not represent machine learning
+accuracy or code coverage.
+
+## 13. Web Dashboard
+
+The dashboard presents four main sections:
 
 - Manufacturing Overview.
 - Production Analytics.
-- Data Quality.
-- AI Insights.
-- Anomaly Investigation.
-- System Methodology.
+- Anomaly Detection.
+- Methodology and Validation.
 
-Users can explore manufacturing metrics, interactive
-charts, anomaly records, detection methods and the
-engineering methodology behind the application.
+It displays previously processed reports, manufacturing
+indicators, charts and detected anomalies.
 
-The dashboard displays previously processed data
-and does not perform model training in the browser.
+### Online Dashboard
 
-
-### Live Dashboard
-
-[Open MIADS Interactive Dashboard](https://luzhernandez4348.github.io/software-technical-assessment/)
+[Open Manufacturing Data Intelligence Dashboard](https://luzhernandez4348.github.io/software-technical-assessment/)
 
 ### Local Dashboard
 
@@ -487,71 +490,60 @@ Start a local HTTP server from the project root:
 python -m http.server 8000 --directory docs
 ```
 
-Open the following URL in a web browser:
+Open the following URL:
 
 http://localhost:8000/
 
-The dashboard consumes the JSON and CSV reports included
-in the docs/data/local directory.
-
+To refresh the dashboard with newly generated results,
+copy the authorized JSON and CSV reports into
+docs/data/local.
 
 ## 14. Known Limitations
 
-- No labeled anomaly dataset is available to calculate
-  supervised evaluation metrics.
-- Model evaluation was performed on the same dataset
-  used for training.
-- Detected anomalies are not confirmed equipment failures.
-- Statistical temperature bounds are not equipment
-  operating specifications.
-- Invalid records are excluded from manufacturing
-  analytics, which may introduce selection bias.
-- The minimum record requirement is an implementation
-  safeguard, not a guarantee of statistical reliability.
-- The dashboard displays batch-processed information
-  rather than real-time manufacturing data.
-- Frontend visualization libraries require an internet
-  connection when loaded from external CDNs.
+- No labeled anomalies are available to calculate model accuracy.
+- Anomaly detection is performed on the same dataset used to fit the model.
+- Detected anomalies require further engineering investigation.
+- Excluding invalid records may affect manufacturing metrics.
+- Model results depend on feature selection and parameter configuration.
+- The minimum record requirement does not guarantee statistical reliability.
+- The dashboard displays processed reports rather than live manufacturing data.
+- Frontend libraries require an internet connection when loaded from external CDNs.
 
 ## 15. Future Improvements
 
-- Evaluation using independent manufacturing datasets.
-- Validation against confirmed equipment failures.
-- Machine-specific anomaly detection models.
-- Time-series and temporal feature engineering.
-- Real-time manufacturing data integration.
-- Automated model monitoring and drift detection.
-- Continuous integration and automated frontend testing.
+- Evaluate the model using independent manufacturing datasets.
+- Validate detected anomalies against confirmed equipment events.
+- Implement metric-specific validation to preserve useful information
+  from partially invalid records.
+- Investigate machine-specific anomaly detection.
 
 ## 16. AI Tools and Assistance Disclosure
 
-OpenAI ChatGPT was used throughout the development
-process as an AI-assisted engineering and learning tool.
+OpenAI ChatGPT was used as an AI-assisted development
+and learning tool throughout the project.
 
 Its assistance included:
 
 - Understanding technical requirements.
-- Planning the software architecture.
-- Generating and reviewing implementation code.
-- Explaining Python and JavaScript concepts.
-- Designing automated test cases.
+- Planning the application architecture.
+- Generating, reviewing and refactoring code.
+- Explaining programming and machine learning concepts.
+- Designing automated tests.
 - Troubleshooting implementation issues.
-- Designing machine learning experiments.
-- Interpreting experimental results.
+- Comparing anomaly detection algorithms.
 - Developing the dashboard.
 - Preparing technical documentation.
 
-The developer implemented and executed the proposed
-solutions locally, reviewed the results, participated
-in engineering decisions and validated the application
-through automated and manual testing.
+The developer implemented and executed the proposed solutions
+locally, participated in technical decisions, reviewed the
+results and validated the application through automated
+and manual testing.
 
-AI-generated suggestions were evaluated through
-implementation, experimentation and testing.
+AI-generated suggestions were evaluated through implementation,
+experimentation and testing.
 
 ## Author
 
 María de la Luz Hernández Campos
 
-Manufacturing Data Intelligence
-and AI Engineering Project — 2026
+Manufacturing Data Intelligence - 2026
