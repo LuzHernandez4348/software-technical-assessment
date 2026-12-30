@@ -44,6 +44,13 @@ flowchart TD
 
 ## 3. Module Responsibilities
 
+### src/__init__.py
+
+Defines the `src` directory as a regular Python package.
+
+The file is intentionally empty because no package-level
+initialization logic is required.
+
 ### src/main.py
 
 Application entry point and pipeline orchestration.
@@ -513,6 +520,21 @@ and its execution status is included in the output.
 The application uses Pytest for automated software
 validation.
 
+```mermaid
+flowchart TD
+    A[Pytest] --> B[Processing]
+    A --> C[Analytics]
+    A --> D[Anomaly Detection]
+    A --> E[Integration]
+```
+
+Software validation is independent of the manufacturing
+data processing pipeline.
+
+The recorded test results are documented in the project
+and displayed as static information on the public page.
+
+
 | Test Module | Passed | Failed |
 |---|---:|---:|
 | Data Processing | 23 | 0 |
@@ -585,9 +607,6 @@ Additional limitations:
 - The minimum record requirement does not guarantee
   statistical reliability.
 
-Potential improvements include independent dataset
-evaluation, metric-specific validation and investigation
-of machine-specific anomaly detection.
 
 The current implementation focuses on manufacturing
 analytics and unsupervised anomaly detection.

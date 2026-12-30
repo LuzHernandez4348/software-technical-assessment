@@ -34,13 +34,21 @@ The application follows a modular architecture that separates
 data processing, analytics, anomaly detection and visualization.
 
 ```mermaid
+%%{init: {"flowchart": {"curve": "linear", "nodeSpacing": 50, "rankSpacing": 30}}}%%
 flowchart TD
-    A[CSV or JSON Input] --> B[Data Validation and Cleaning]
-    B --> C[Manufacturing Analytics]
-    B --> D[Anomaly Detection - LOF]
-    C --> E[Structured Reports]
-    D --> E
-    E --> F[Web Dashboard]
+    A[CSV or JSON Input] --> B[Data Loading]
+    B --> C[Validation and Cleaning]
+
+    C --> D[Manufacturing Analytics]
+    C --> E[Operational Record Selection]
+
+    D --> F[Manufacturing Metrics]
+    E --> G[StandardScaler and LOF]
+
+    F --> H[Structured Reports]
+    G --> H
+
+    H --> I[Public Project Page]
 ```
 
 Python performs data processing, metric calculations and
@@ -117,10 +125,20 @@ software-technical-assessment/
 |-- README.md
 ```
 
-The output directory is generated during application execution.
+The `src` directory contains the application modules.
+The `__init__.py` file explicitly defines it as a Python package.
 
-The docs/data/local directory contains the reports consumed
-by the dashboard.
+The `explore.py` module supports independent exploratory
+data analysis and is not required during pipeline execution.
+
+The `tests` directory contains automated unit and integration
+tests.
+
+The `output` directory is generated during application execution
+and is excluded from version control.
+
+The `docs/data/local` directory contains the published reports
+consumed by the public project page.
 
 ## 5. Installation
 
@@ -279,9 +297,12 @@ and non-operational observations.
 StandardScaler is applied before anomaly detection to
 standardize the numerical features.
 
-This prevents differences in numerical scales from
-dominating distance calculations solely because of their units
-or magnitudes.
+Since LOF relies on distances between observations,
+feature scaling reduces the influence of differences
+in numerical magnitudes.
+
+The original feature values are preserved for reporting
+and engineering interpretation.
 
 ### Model Configuration
 
@@ -466,23 +487,31 @@ frontend validation.
 The test pass rate does not represent machine learning
 accuracy or code coverage.
 
-## 13. Web Dashboard
+## 13. Public Project Page
 
-The dashboard presents four main sections:
+The public project page provides an interactive dashboard
+for presenting the application methodology and results.
+
+It contains four main sections:
 
 - Manufacturing Overview.
 - Production Analytics.
 - Anomaly Detection.
 - Methodology and Validation.
 
-It displays previously processed reports, manufacturing
-indicators, charts and detected anomalies.
+The page displays manufacturing indicators, production
+charts, validation results and detected anomalies using
+previously generated reports.
 
-### Online Dashboard
+### Online Project Page
 
-[Open Manufacturing Data Intelligence Dashboard](https://luzhernandez4348.github.io/software-technical-assessment/)
+[Open Manufacturing Data Intelligence Project Page](https://luzhernandez4348.github.io/software-technical-assessment/)
 
-### Local Dashboard
+The page is publicly accessible through GitHub Pages
+without requiring authentication.
+
+
+### Local Execution
 
 Start a local HTTP server from the project root:
 
@@ -496,7 +525,10 @@ http://localhost:8000/
 
 To refresh the dashboard with newly generated results,
 copy the authorized JSON and CSV reports into
-docs/data/local.
+`docs/data/local`.
+
+The frontend does not execute Python or fit machine
+learning models in the browser.
 
 ## 14. Known Limitations
 
@@ -510,19 +542,13 @@ docs/data/local.
 - Frontend libraries require an internet connection when loaded from external CDNs.
 
 ## 15. AI Tools and Assistance Disclosure
-Generative artificial intelligence (OpenAI ChatGPT) was employed 
-strictly as a support instrument across selected stages of the project. 
-Specifically, the tool assisted in: (i) conceptual clarification of 
-domain and ML topics, (ii) brainstorming structural options and 
-comparative trade-offs among anomaly detection approaches, (iii) 
-proposing candidate code snippets, refactoring options, and test 
-templates, and (iv) editorial review of technical prose.
-
-Output from the model was not accepted a priori; every suggestion 
-was inspected, adapted, executed locally, and audited against functional 
-requirements and experimental metrics by the author. The final system 
-design, experimental conclusions, and scholarly claims remain solely 
-the responsibility of the author.
+OpenAI ChatGPT was used as an AI-assisted development tool during 
+this project to speed up research, architecture exploration, code 
+refactoring, test design, dashboard work, and documentation drafts. 
+All generated suggestions were reviewed, adapted, executed locally, 
+and verified through automated tests and manual checks. I remain 
+fully responsible for the final implementation, design decisions, 
+and reported results.
 
 ## Author
 
