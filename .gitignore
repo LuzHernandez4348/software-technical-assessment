@@ -1,3 +1,4 @@
+
 # Python virtual environment
 .venv/
 venv/
@@ -27,22 +28,15 @@ Thumbs.db
 # Internal assessment instructions
 *.pdf
 
-# Original dataset - keep local until sharing is confirmed
+# Input datasets
 data/*.csv
+data/*.json
 !data/sample_data.csv
 
 # Generated output files
-output/*.csv
-output/*.json
-
+/output/
 
 # Dashboard data
 docs/data/local/*
 !docs/data/local/results.json
 !docs/data/local/anomaly_report.csv
-!docs/data/local/contamination_experiments.csv
-!docs/data/local/feature_ablation_experiments.csv
-!docs/data/local/iqr_experiments.csv
-
-# Generated test evidence
-output/*.txt
