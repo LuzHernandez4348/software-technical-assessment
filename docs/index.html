@@ -3,17 +3,10 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>
-        MIADS | Manufacturing Intelligence
-    </title>
+    <title>Manufacturing Data Intelligence</title>
 
     <link rel="stylesheet" href="styles.css">
 
@@ -28,275 +21,210 @@
     </script>
 
     <script src="dashboard.js" defer></script>
-
 </head>
 
 <body>
 
     <header class="main-header">
+        <h1>Manufacturing Data Intelligence</h1>
 
-        <h1>MIADS</h1>
+        <p>Unsupervised Machine Learning for Anomaly Detection</p>
 
-        <p>
-            Manufacturing Intelligence
-            &amp; Anomaly Detection System
+        <p class="author">
+            Luz Hernández | Software Technical Assessment
         </p>
-
     </header>
 
     <nav class="main-nav">
-
         <a href="#overview">Overview</a>
-
         <a href="#production">Production</a>
-
-        <a href="#data-quality-section">Data Quality</a>
-
-        <a href="#ai-insights">AI Insights</a>
-
-        <a href="#anomaly-investigation">
-            Investigation
-        </a>
-
+        <a href="#anomaly-detection">Anomaly Detection</a>
         <a href="#methodology">Methodology</a>
-
     </nav>
 
     <main class="dashboard">
+
+        <!-- 1. Manufacturing Overview -->
 
         <section id="overview" class="overview">
 
             <h2>Manufacturing Overview</h2>
 
-            <p id="system-status">
+            <p class="section-description">
+                Manufacturing performance and data quality indicators.
+            </p>
+
+            <p id="system-status" aria-live="polite">
                 Loading manufacturing data...
             </p>
 
             <div class="kpi-grid">
 
                 <article class="kpi-card">
-
                     <h3>Total Records</h3>
-
                     <p id="total-records">--</p>
-
                 </article>
 
                 <article class="kpi-card">
-
-                    <h3>Data Quality</h3>
-
-                    <p id="data-quality">--</p>
-
+                    <h3>Valid Records</h3>
+                    <p id="valid-records">--</p>
                 </article>
 
                 <article class="kpi-card">
+                    <h3>Invalid Records</h3>
+                    <p id="invalid-records">--</p>
+                </article>
 
+                <article class="kpi-card">
+                    <h3>Error Rate</h3>
+                    <p id="error-rate">--</p>
+                </article>
+
+                <article class="kpi-card">
                     <h3>Average Cycle Time</h3>
-
                     <p id="average-cycle-time">--</p>
-
                 </article>
 
                 <article class="kpi-card">
+                    <h3>Operational Cycle Time</h3>
+                    <p id="operational-cycle-time">--</p>
+                </article>
 
+                <article class="kpi-card">
                     <h3>Total Defects</h3>
-
                     <p id="total-defects">--</p>
-
                 </article>
 
                 <article class="kpi-card">
-
-                    <h3>Operational Records</h3>
-
-                    <p id="operational-records">--</p>
-
-                </article>
-
-                <article class="kpi-card">
-
-                    <h3>Hybrid Anomalies</h3>
-
-                    <p id="hybrid-anomalies">--</p>
-
+                    <h3>Machines</h3>
+                    <p id="machine-count">--</p>
                 </article>
 
             </div>
 
+            <p class="table-note">
+                Average cycle time includes all valid records.
+                Operational cycle time excludes downtime records.
+                Cycle time units were not specified in the input data.
+            </p>
+
         </section>
+
+        <!-- 2. Production Analytics -->
 
         <section id="production" class="dashboard-section">
 
             <h2>Production Analytics</h2>
 
             <p class="section-description">
-                Manufacturing performance across production machines.
+                Distribution of valid manufacturing records
+                across production machines.
             </p>
 
-            <div class="chart-grid">
+            <article class="chart-card">
+                <h3>Production Records by Machine</h3>
+                <div id="production-chart"></div>
+            </article>
 
-                <article class="chart-card">
+            <div class="kpi-grid status-grid">
 
-                    <h3>Production by Machine</h3>
-
-                    <div id="production-chart"></div>
-
+                <article class="kpi-card">
+                    <h3>Completed</h3>
+                    <p id="completed-records">--</p>
                 </article>
 
-                <article class="chart-card">
+                <article class="kpi-card">
+                    <h3>Rejected</h3>
+                    <p id="rejected-records">--</p>
+                </article>
 
-                    <h3>Production Status</h3>
-
-                    <div id="status-chart"></div>
-
+                <article class="kpi-card">
+                    <h3>Downtime</h3>
+                    <p id="downtime-records">--</p>
                 </article>
 
             </div>
 
-        </section>
+            <article class="chart-card methodology-card">
 
-        <section id="data-quality-section" class="dashboard-section">
+                <h3>Data Validation Summary</h3>
 
-            <h2>Data Quality</h2>
+                <div class="table-container">
 
-            <p class="section-description">
-                Data validation issues identified during processing.
-            </p>
+                    <table class="anomaly-table">
+                        <thead>
+                            <tr>
+                                <th>Validation Rule</th>
+                                <th>Affected Records</th>
+                            </tr>
+                        </thead>
 
-            <article class="chart-card">
+                        <tbody id="validation-table-body">
+                        </tbody>
+                    </table>
 
-                <h3>Validation Issues by Rule</h3>
+                </div>
 
-                <div id="validation-chart"></div>
+                <p class="table-note">
+                    A record may violate more than one validation rule.
+                    The error rate counts each invalid record only once.
+                </p>
 
             </article>
 
         </section>
 
-        <section id="ai-insights" class="dashboard-section">
+        <!-- 3. Anomaly Detection -->
 
-            <h2>AI Insights</h2>
+        <section id="anomaly-detection" class="dashboard-section">
+
+            <h2>Anomaly Detection</h2>
 
             <p class="section-description">
-                Hybrid anomaly detection using Isolation Forest
-                and statistical temperature analysis.
+                Unsupervised anomaly detection using Local Outlier Factor
+                on valid operational manufacturing records.
             </p>
 
-            <p id="ai-status"></p>
+            <p id="ai-status" aria-live="polite"></p>
 
             <div class="kpi-grid">
 
                 <article class="kpi-card">
-
-                    <h3>Isolation Forest Anomalies</h3>
-
-                    <p id="ml-anomalies">--</p>
-
+                    <h3>Analyzed Records</h3>
+                    <p id="analyzed-records">--</p>
                 </article>
 
                 <article class="kpi-card">
-
-                    <h3>Temperature Outliers</h3>
-
-                    <p id="temperature-outliers">--</p>
-
+                    <h3>Normal Records</h3>
+                    <p id="normal-records">--</p>
                 </article>
 
                 <article class="kpi-card">
+                    <h3>Detected Anomalies</h3>
+                    <p id="anomaly-count">--</p>
+                </article>
 
-                    <h3>Hybrid Anomaly Rate</h3>
-
+                <article class="kpi-card">
+                    <h3>Anomaly Rate</h3>
                     <p id="anomaly-rate">--</p>
-
                 </article>
 
             </div>
 
-            <div class="chart-grid">
+            <article class="chart-card methodology-card">
 
-                <article class="chart-card">
+                <h3>Anomalies by Machine</h3>
 
-                    <h3>Anomalies by Machine</h3>
+                <div id="anomaly-machine-chart"></div>
 
-                    <div id="anomaly-machine-chart"></div>
+            </article>
 
-                </article>
+            <article class="chart-card methodology-card">
 
-                <article class="chart-card">
+                <h3>Anomaly Report</h3>
 
-                    <h3>Detection Method Distribution</h3>
-
-                    <div id="detection-method-chart"></div>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        
-        <section id="anomaly-investigation"
-                class="dashboard-section">
-
-            <h2>Anomaly Investigation</h2>
-
-            <p class="section-description">
-                Explore individual records flagged by the
-                hybrid anomaly detection system.
-            </p>
-
-            <article class="chart-card">
-
-                <div class="filter-grid">
-
-                    <div class="filter-group">
-
-                        <label for="machine-filter">
-                            Machine
-                        </label>
-
-                        <select id="machine-filter">
-
-                            <option value="all">
-                                All machines
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="filter-group">
-
-                        <label for="method-filter">
-                            Detection Method
-                        </label>
-
-                        <select id="method-filter">
-
-                            <option value="all">
-                                All methods
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <button id="reset-filters"
-                            type="button">
-
-                        Reset Filters
-
-                    </button>
-
-                </div>
-
-                <p id="anomaly-table-status"
-                aria-live="polite">
-
+                <p id="anomaly-table-status" aria-live="polite">
                     Loading anomaly report...
-
                 </p>
 
                 <div class="table-container">
@@ -304,7 +232,6 @@
                     <table class="anomaly-table">
 
                         <thead>
-
                             <tr>
                                 <th>Record Index</th>
                                 <th>Timestamp</th>
@@ -314,10 +241,8 @@
                                 <th>Status</th>
                                 <th>Defects</th>
                                 <th>Temperature</th>
-                                <th>ML Score</th>
-                                <th>Detection Method</th>
+                                <th>LOF Score</th>
                             </tr>
-
                         </thead>
 
                         <tbody id="anomaly-table-body">
@@ -328,26 +253,21 @@
                 </div>
 
                 <p class="table-note">
-
-                    Anomalies represent unusual observations,
+                    Records are ordered from the most negative
+                    to the least negative LOF score.
+                    Anomalies are unusual observations,
                     not confirmed equipment failures.
-                    ML scores are not failure probabilities.
-
                 </p>
 
             </article>
 
         </section>
 
+        <!-- 4. Methodology and Validation -->
 
         <section id="methodology" class="dashboard-section">
 
-            <h2>System Methodology</h2>
-
-            <p class="section-description">
-                Engineering approach, model evaluation
-                and software validation.
-            </p>
+            <h2>Methodology &amp; Validation</h2>
 
             <article class="chart-card">
 
@@ -357,137 +277,95 @@
 
                     <div class="architecture-step">
                         <strong>Data Input</strong>
-                        <p>CSV / JSON manufacturing records</p>
+                        <p>CSV or JSON manufacturing records</p>
                     </div>
 
-                    <div class="flow-arrow">↓</div>
+                    <div class="flow-arrow">&darr;</div>
 
                     <div class="architecture-step">
                         <strong>Data Validation &amp; Cleaning</strong>
-                        <p>Eight data quality rules</p>
+                        <p>Eight data validation rules</p>
                     </div>
 
-                    <div class="flow-arrow">↓</div>
+                    <div class="flow-arrow">&darr;</div>
 
                     <div class="architecture-step">
                         <strong>Manufacturing Analytics</strong>
                         <p>Production and data quality metrics</p>
                     </div>
 
-                    <div class="flow-arrow">↓</div>
+                    <div class="flow-arrow">&darr;</div>
 
                     <div class="architecture-step">
-                        <strong>Hybrid Anomaly Detection</strong>
-                        <p>Isolation Forest + Temperature IQR</p>
+                        <strong>Anomaly Detection</strong>
+                        <p>StandardScaler and Local Outlier Factor</p>
                     </div>
 
-                    <div class="flow-arrow">↓</div>
+                    <div class="flow-arrow">&darr;</div>
 
                     <div class="architecture-step">
                         <strong>Structured Output</strong>
-                        <p>JSON and CSV reports</p>
+                        <p>results.json and anomaly_report.csv</p>
                     </div>
 
-                    <div class="flow-arrow">↓</div>
+                    <div class="flow-arrow">&darr;</div>
 
                     <div class="architecture-step">
-                        <strong>Interactive Dashboard</strong>
-                        <p>HTML, CSS, JavaScript and Plotly.js</p>
+                        <strong>Dashboard</strong>
+                        <p>Manufacturing results and anomaly visualization</p>
                     </div>
 
                 </div>
 
             </article>
 
-            <h3 class="methodology-heading">
-                Model Evaluation
-            </h3>
-
-            <p id="experiment-status" aria-live="polite">
-                Loading experimental results...
-            </p>
-
-            <div class="chart-grid">
-
-                <article class="chart-card">
-
-                    <h3>Contamination Sensitivity</h3>
-
-                    <div id="contamination-chart"></div>
-
-                </article>
-
-                <article class="chart-card">
-
-                    <h3>Feature Ablation Study</h3>
-
-                    <div id="ablation-chart"></div>
-
-                </article>
-
-            </div>
-
             <article class="chart-card methodology-card">
 
-                <h3>IQR Sensitivity Analysis</h3>
+                <h3>Machine Learning Approach</h3>
 
-                <div id="iqr-chart"></div>
-
-            </article>
-
-            <article class="chart-card methodology-card">
-
-                <h3>Hybrid Detection Strategy</h3>
-
-                <div class="chart-grid">
-
-                    <div class="architecture-step">
-
-                        <strong>Isolation Forest</strong>
-
-                        <p>100 estimators</p>
-                        <p>1% contamination</p>
-                        <p>Random state: 42</p>
-                        <p>
-                            Features: Cycle Time,
-                            Defect Count and Temperature
-                        </p>
-
-                    </div>
-
-                    <div class="architecture-step">
-
-                        <strong>Temperature IQR</strong>
-
-                        <p>Multiplier: 3.0</p>
-
-                        <p>Lower bound: Q1 − 3 × IQR</p>
-
-                        <p>Upper bound: Q3 + 3 × IQR</p>
-
-                        <p>Statistical outlier detection</p>
-
-                    </div>
-
-                </div>
-
-                <div class="flow-arrow">↓</div>
-
-                <div class="architecture-step hybrid-result">
-
-                    <strong>Hybrid Anomaly</strong>
-
-                    <p>
-                        Isolation Forest OR Temperature IQR
-                    </p>
-
-                </div>
-
-                <p class="table-note">
-                    Statistical bounds are not equipment
-                    operating specifications. Anomalies
-                    require further engineering investigation.
+                <p>
+                    Local Outlier Factor identifies unusual observations
+                    by comparing their local density with the density
+                    of neighboring observations.
                 </p>
+
+                <table class="anomaly-table configuration-table">
+
+                    <tbody>
+
+                        <tr>
+                            <th>Algorithm</th>
+                            <td>Local Outlier Factor</td>
+                        </tr>
+
+                        <tr>
+                            <th>Learning Type</th>
+                            <td>Unsupervised</td>
+                        </tr>
+
+                        <tr>
+                            <th>Features</th>
+                            <td>Cycle Time, Defect Count, Temperature</td>
+                        </tr>
+
+                        <tr>
+                            <th>Feature Scaling</th>
+                            <td>StandardScaler</td>
+                        </tr>
+
+                        <tr>
+                            <th>Number of Neighbors</th>
+                            <td id="model-neighbors">--</td>
+                        </tr>
+
+                        <tr>
+                            <th>Contamination</th>
+                            <td id="model-contamination">--</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
 
             </article>
 
@@ -495,40 +373,30 @@
 
                 <h3>Software Validation</h3>
 
-                <div class="kpi-grid">
+                <div class="kpi-grid status-grid">
 
-                    <div class="architecture-step">
+                    <article class="kpi-card">
+                        <h3>Automated Tests</h3>
+                        <p class="test-value">60/60</p>
+                    </article>
 
-                        <strong class="test-value">75/75</strong>
+                    <article class="kpi-card">
+                        <h3>Test Pass Rate</h3>
+                        <p class="test-value">100%</p>
+                    </article>
 
-                        <p>Automated Tests Passed</p>
-
-                    </div>
-
-                    <div class="architecture-step">
-
-                        <strong class="test-value">100%</strong>
-
-                        <p>Test Pass Rate</p>
-
-                    </div>
-
-                    <div class="architecture-step">
-
-                        <strong class="test-value">0</strong>
-
-                        <p>Failed Tests</p>
-
-                    </div>
+                    <article class="kpi-card">
+                        <h3>Failed Tests</h3>
+                        <p>0</p>
+                    </article>
 
                 </div>
 
-                <div id="testing-chart"></div>
-
                 <p class="table-note">
-                    Recorded backend test results.
-                    Test pass rate does not represent
-                    code coverage or model accuracy.
+                    Tests cover data processing, manufacturing analytics,
+                    anomaly detection and system integration.
+                    These are recorded software test results,
+                    not model accuracy or code coverage.
                 </p>
 
             </article>
@@ -540,29 +408,28 @@
                 <ul class="limitations-list">
 
                     <li>
-                        No labeled anomaly dataset is available
-                        for supervised performance evaluation.
+                        No labeled anomalies are available
+                        to calculate model accuracy.
                     </li>
 
                     <li>
-                        The model was evaluated on the same
-                        dataset used for training.
+                        Anomaly detection is performed on the
+                        same dataset used to fit the model.
                     </li>
 
                     <li>
-                        Detected anomalies are not confirmed
-                        equipment failures.
+                        Detected anomalies require further
+                        engineering investigation.
                     </li>
 
                     <li>
-                        Invalid records are excluded from
-                        manufacturing analytics.
+                        Excluding invalid records may affect
+                        manufacturing metrics.
                     </li>
 
                     <li>
-                        The dashboard displays previously
-                        processed data rather than live
-                        manufacturing information.
+                        The dashboard displays processed reports,
+                        not live manufacturing data.
                     </li>
 
                 </ul>
@@ -571,15 +438,10 @@
 
         </section>
 
-
     </main>
 
     <footer>
-
-        <p>
-            MIADS | Technical Assessment | 2026
-        </p>
-
+        <p>Manufacturing Data Intelligence | Luz Hernández | 2026</p>
     </footer>
 
 </body>

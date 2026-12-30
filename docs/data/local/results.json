@@ -46,43 +46,28 @@
     },
     "anomaly_detection": {
         "analyzed_records": 2371,
-        "normal_records": 2346,
-        "ml_anomalies": 24,
-        "temperature_outliers": 2,
-        "detected_by_both": 1,
-        "ml_only": 23,
-        "iqr_only": 1,
-        "hybrid_anomalies": 25,
-        "hybrid_anomaly_rate": 1.05,
+        "normal_records": 2347,
+        "anomaly_count": 24,
+        "anomaly_rate": 1.01,
         "anomalies_by_machine": {
-            "MC-001": 5,
+            "MC-001": 2,
             "MC-002": 2,
-            "MC-003": 5,
-            "MC-004": 1,
-            "MC-005": 2,
-            "MC-006": 3,
-            "MC-007": 4,
-            "MC-008": 3
-        },
-        "temperature_bounds": {
-            "q1": 41.15,
-            "q3": 48.75,
-            "iqr": 7.600000000000001,
-            "multiplier": 3.0,
-            "lower_bound": 18.349999999999994,
-            "upper_bound": 71.55000000000001
+            "MC-003": 2,
+            "MC-004": 4,
+            "MC-006": 2,
+            "MC-007": 2,
+            "MC-008": 10
         },
         "model_configuration": {
-            "algorithm": "Isolation Forest",
+            "algorithm": "Local Outlier Factor",
             "features": [
                 "Cycle Time",
                 "Defect Count",
                 "Temperature"
             ],
-            "n_estimators": 100,
-            "contamination": 0.01,
-            "random_state": 42,
-            "max_samples": "auto"
+            "scaling": "StandardScaler",
+            "n_neighbors": 20,
+            "contamination": 0.01
         },
         "status": "completed",
         "reason": null,

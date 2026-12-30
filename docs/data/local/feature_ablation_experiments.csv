@@ -1,5 +1,0 @@
-Model,Features,Anomalies,High Temperature Detected,Record 666,Record 1888
-A - All features,3,24,1,False,True
-B - Without defects,2,24,2,True,True
-C - Temperature only,1,24,2,True,True
-D - Defects only,1,0,0,False,False
