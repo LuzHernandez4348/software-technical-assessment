@@ -509,38 +509,20 @@ docs/data/local.
 - The dashboard displays processed reports rather than live manufacturing data.
 - Frontend libraries require an internet connection when loaded from external CDNs.
 
-## 15. Future Improvements
+## 15. AI Tools and Assistance Disclosure
+Generative artificial intelligence (OpenAI ChatGPT) was employed 
+strictly as a support instrument across selected stages of the project. 
+Specifically, the tool assisted in: (i) conceptual clarification of 
+domain and ML topics, (ii) brainstorming structural options and 
+comparative trade-offs among anomaly detection approaches, (iii) 
+proposing candidate code snippets, refactoring options, and test 
+templates, and (iv) editorial review of technical prose.
 
-- Evaluate the model using independent manufacturing datasets.
-- Validate detected anomalies against confirmed equipment events.
-- Implement metric-specific validation to preserve useful information
-  from partially invalid records.
-- Investigate machine-specific anomaly detection.
-
-## 16. AI Tools and Assistance Disclosure
-
-OpenAI ChatGPT was used as an AI-assisted development
-and learning tool throughout the project.
-
-Its assistance included:
-
-- Understanding technical requirements.
-- Planning the application architecture.
-- Generating, reviewing and refactoring code.
-- Explaining programming and machine learning concepts.
-- Designing automated tests.
-- Troubleshooting implementation issues.
-- Comparing anomaly detection algorithms.
-- Developing the dashboard.
-- Preparing technical documentation.
-
-The developer implemented and executed the proposed solutions
-locally, participated in technical decisions, reviewed the
-results and validated the application through automated
-and manual testing.
-
-AI-generated suggestions were evaluated through implementation,
-experimentation and testing.
+Output from the model was not accepted a priori; every suggestion 
+was inspected, adapted, executed locally, and audited against functional 
+requirements and experimental metrics by the author. The final system 
+design, experimental conclusions, and scholarly claims remain solely 
+the responsibility of the author.
 
 ## Author
 
